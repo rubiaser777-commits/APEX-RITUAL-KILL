@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX RITUAL | Kill Calculator</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #090a0f;
+  color: white;
+  min-height: 100vh;
+  padding: 35px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.logo {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #a6d9ff;
+  text-shadow: 0 0 25px #398dcc55;
+}
+
+header p {
+  color: #777e8d;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.card {
+  background: #12141c;
+  border: 1px solid #252a36;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
+}
+
+label {
+  display: block;
+  color: #9299a8;
+  font-size: 13px;
+  margin: 15px 0 9px;
+}
+
+input, select {
+  width: 100%;
+  background: #090b12;
+  border: 1px solid #303747;
+  border-radius: 9px;
+  padding: 15px;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #82caff;
+}
+
+.result {
+  margin-top: 22px;
+  padding: 22px;
+  background: #1a2230;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #30445d;
+}
+
+.result small {
+  color: #91a7c2;
+}
+
+.result h1 {
+  font-size: 38px;
+  color: #a6d9ff;
+  margin: 12px 0;
+}
+
+footer {
+  text-align: center;
+  color: #555d6c;
+  font-size: 11px;
+  margin-top: 45px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AR</div>
+  <p>APEX RITUAL · MURDER DUELS</p>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>01 / KILL CALCULATOR</h2>
+
+    <label>Daily Kill Amount</label>
+    <input type="number" id="daily" min="0"
+      placeholder="Enter daily kills">
+
+    <label>Select Month</label>
+    <select id="month">
+      <option value="0">January</option>
+      <option value="1">February</option>
+      <option value="2">March</option>
+      <option value="3">April</option>
+      <option value="4">May</option>
+      <option value="5">June</option>
+      <option value="6">July</option>
+      <option value="7">August</option>
+      <option value="8">September</option>
+      <option value="9">October</option>
+      <option value="10">November</option>
+      <option value="11">December</option>
+    </select>
+
+    <div class="result">
+      <small>TOTAL MONTHLY KILLS</small>
+      <h1 id="total">0</h1>
+      <small id="days">31 DAYS</small>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>02 / KILL GOAL</h2>
+
+    <label>Your Kill Goal</label>
+    <input type="number" id="goal" min="0"
+      placeholder="Enter target kills">
+
+    <label>Current Kills</label>
+    <input type="number" id="current" min="0"
+      placeholder="Enter current kills">
+
+    <div class="result">
+      <small>REMAINING KILLS</small>
+      <h1 id="remaining">0</h1>
+      <small id="progress">0% COMPLETED</small>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  APEX RITUAL © 2026 · ALL RIGHTS RESERVED
+</footer>
+
+<script>
+const daily = document.getElementById("daily");
+const month = document.getElementById("month");
+const total = document.getElementById("total");
+const daysText = document.getElementById("days");
+
+function calculate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const selectedMonth = Number(month.value);
+
+  const days = new Date(
+    year, selectedMonth + 1, 0
+  ).getDate();
+
+  const amount = Math.max(0, Number(daily.value) || 0);
+
+  total.textContent = (
+    amount * days
+  ).toLocaleString("en-US");
+
+  daysText.textContent = days + " DAYS";
+}
+
+daily.addEventListener("input", calculate);
+month.addEventListener("change", calculate);
+
+function goalCalculate() {
+  const goal = Math.max(0, Number(
+    document.getElementById("goal").value
+  ) || 0);
+
+  const current = Math.max(0, Number(
+    document.getElementById("current").value
+  ) || 0);
+
+  const remaining = Math.max(0, goal - current);
+  const progress = goal > 0
+    ? Math.min(100, current / goal * 100)
+    : 0;
+
+  document.getElementById("remaining").textContent =
+    remaining.toLocaleString("en-US");
+
+  document.getElementById("progress").textContent =
+    progress.toFixed(1) + "% COMPLETED";
+}
+
+document.getElementById("goal").addEventListener(
+  "input", goalCalculate
+);
+
+document.getElementById("current").addEventListener(
+  "input", goalCalculate
+);
+
+month.value = new Date().getMonth();
+calculate();
+</script>
+
+</body>
+</html>
